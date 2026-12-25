@@ -126,10 +126,10 @@ public class OptionalExtensionProcessor extends GuiceExtensionAnnotation<Optiona
      * @return null if we hit the root.
      */
     private AnnotatedElement getParentOf(AnnotatedElement e) {
-        if (e instanceof Member)
-            return ((Member)e).getDeclaringClass();
-        if (e instanceof  Class)
-            return ((Class)e).getPackage();
+        if (e instanceof Member member)
+            return member.getDeclaringClass();
+        if (e instanceof  Class class1)
+            return class1.getPackage();
         /*
         if (e instanceof Package)
             it is not possible to make recursive parent package look-up works, because in Java,
